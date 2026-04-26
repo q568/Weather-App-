@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmospheric Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">Weather Intelligence</p>
+            <h1>Atmospheric Weather Dashboard</h1>
+            <p class="hero-copy">
+                Search any city to view real-time surface conditions, precipitation,
+                radiation, stability, soil behavior, and vertical atmospheric layers.
+            </p>
+
+            <div class="search-bar">
+                <input type="text" id="locationInput" placeholder="Enter city name" aria-label="City name">
+                <button id="searchButton" type="button">Analyze Atmosphere</button>
+            </div>
+            <p id="statusMessage" class="status-message">Ready for a location lookup.</p>
+        </section>
+
+        <section id="weatherResult" class="dashboard hidden" aria-live="polite">
+            <div class="overview-card">
+                <div>
+                    <p class="section-label">Location</p>
+                    <h2 id="city">-</h2>
+                    <p id="observationTime" class="muted">Observation time: -</p>
+                </div>
+                <div class="condition-badge">
+                    <p id="condition">Condition: -</p>
+                    <p id="temperature" class="temperature">Temperature: -</p>
+                </div>
+            </div>
+
+            <div class="metric-grid" id="primaryMetrics"></div>
+
+            <div class="section-grid">
+                <article class="panel">
+                    <h3>Precipitation</h3>
+                    <div id="precipitationMetrics" class="metric-list"></div>
+                </article>
+
+                <article class="panel">
+                    <h3>Clouds & Radiation</h3>
+                    <div id="cloudRadiationMetrics" class="metric-list"></div>
+                </article>
+
+                <article class="panel">
+                    <h3>Atmospheric Stability</h3>
+                    <p id="stabilitySummary" class="feature-text">-</p>
+                    <div id="stabilityMetrics" class="metric-list"></div>
+                </article>
+
+                <article class="panel">
+                    <h3>Soil Parameters</h3>
+                    <div id="soilMetrics" class="metric-list"></div>
+                </article>
+            </div>
+
+            <article class="panel layers-panel">
+                <h3>Atmospheric Layers</h3>
+                <p class="muted">Pressure-level snapshot from lower to mid atmosphere.</p>
+                <div id="layerCards" class="layer-grid"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
